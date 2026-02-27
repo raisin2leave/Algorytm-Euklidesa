@@ -1,0 +1,38 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Podaj pierwszą liczbę: ");
+        int a = int.Parse(Console.ReadLine());
+
+        Console.Write("Podaj drugą liczbę: ");
+        int b = int.Parse(Console.ReadLine());
+
+        a = Math.Abs(a);
+        b = Math.Abs(b);
+
+        if (a == 0)
+        {
+            Console.WriteLine($"NWD = {b}");
+            return;
+        }
+
+        if (b == 0)
+        {
+            Console.WriteLine($"NWD = {a}");
+            return;
+        }
+
+        while (a != b)
+        {
+            if (a > b)
+                a = a - b;
+            else
+                b = b - a;
+        }
+
+        Console.WriteLine($"NWD = {a}");
+    }
+}
